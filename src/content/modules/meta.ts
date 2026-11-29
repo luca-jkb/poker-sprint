@@ -1,0 +1,112 @@
+import type { ModuleDef } from '../types'
+
+/** Kopfdaten der sieben Module: Titel, Farbe, Kontext, Lernziele, Quellen. */
+export type ModuleMeta = Pick<ModuleDef, 'id' | 'title' | 'subtitle' | 'summary' | 'color' | 'context' | 'goals' | 'sources'>
+
+export const META: ModuleMeta[] = [
+  {
+    id: 1,
+    title: 'Fundament',
+    subtitle: 'Ablauf, Handrankings, Positionen, Stacks',
+    summary: 'Du kennst den Ablauf einer Hand, liest Handrankings blind und weißt, warum Position alles verändert.',
+    color: 'lavender',
+    context: 'cash',
+    sources: ['MIT L1', 'MIT L3', 'Coach'],
+    goals: [
+      'Ablauf einer Hand: Blinds, vier Setzrunden, Showdown',
+      'Handrankings blind sicher (Ziel: unter 3 Sekunden)',
+      'Positionen UTG, HJ, CO, BTN, SB, BB: Position ist Information',
+      'Stack vs. effektiver Stack',
+    ],
+  },
+  {
+    id: 2,
+    title: 'Preflop',
+    subtitle: 'Starthände, Ranges, Charts, Combos',
+    summary: 'Du spielst die Open-Ranges aller Positionen nahezu chartgenau und reagierst richtig auf Opens und 3-Bets.',
+    color: 'pink',
+    context: 'cash',
+    sources: ['Coach', 'MIT L4'],
+    goals: [
+      'Starthand-Stärke einschätzen und Range-Notation lesen',
+      'Open-Raise-Ranges aller Positionen nahezu chartgenau',
+      'Reaktion auf Opens und 3-Bets',
+      'Combos zählen: Paar 6, suited 4, offsuit 12',
+    ],
+  },
+  {
+    id: 3,
+    title: 'Mathematik & EV',
+    subtitle: 'Pot Odds, Outs, EV, Implied Odds, Fold Equity',
+    summary: 'Du rechnest Pot Odds, Outs und EV in Sekunden und entscheidest Call oder Fold nach Zahlen.',
+    color: 'mint',
+    context: 'cash',
+    sources: ['MIT L3'],
+    goals: [
+      'Pot Odds in Sekunden ausrechnen',
+      'Outs zählen und in Trefferchancen umrechnen (2er-/4er-Regel)',
+      'EV einer Entscheidung berechnen',
+      'Implied Odds, Fold Equity und Semi-Bluffs bewerten',
+    ],
+  },
+  {
+    id: 4,
+    title: 'Flop-Spiel',
+    subtitle: 'Texturen, Range-Vorteil, C-Bets',
+    summary: 'Du liest Board-Texturen, erkennst Range-Vorteil und wählst zwischen kleiner C-Bet, großer C-Bet und Check.',
+    color: 'yellow',
+    context: 'cash',
+    sources: ['Coach', 'MIT L5'],
+    goals: [
+      'Board-Texturen erkennen: trocken bis nass',
+      'Range- und Nut-Vorteil einschätzen',
+      'C-Bet-Strategie: klein und häufig vs. groß und selten vs. Check',
+      'Eigene Hand einordnen: Monster, stark, Medium, Draw, Air',
+    ],
+  },
+  {
+    id: 5,
+    title: 'Turn, River & Game Theory',
+    subtitle: 'Gleichgewicht, Indifferenz, Ranges, Blocker',
+    summary: 'Du verstehst Gleichgewicht und Indifferenz und denkst an Turn und River in Ranges statt in einzelnen Händen.',
+    color: 'rose',
+    context: 'cash',
+    sources: ['Coach', 'MIT L7', 'MIT L8'],
+    goals: [
+      'GTO-Grundidee: Nash-Gleichgewicht, Mischen, Exploitability',
+      'Indifferenz-Mathe: Call-Frequenz und Bluff:Value-Verhältnis',
+      'In Ranges denken und die eigene Range lesen (RYOH)',
+      'Turn und River: Barreln, Thin Value, Bluff-Catching, Blocker',
+    ],
+  },
+  {
+    id: 6,
+    title: 'Turnier & Push/Fold',
+    subtitle: 'M-Ratio, Push/Fold, ICM',
+    summary: 'Du rechnest dein M aus, pushst und callst mit kurzem Stack richtig und trennst Chip-EV von $EV.',
+    color: 'lavender',
+    context: 'tournament',
+    sources: ['MIT L1', 'MIT L4', 'MIT L5'],
+    goals: [
+      'M-Ratio berechnen und die M-Zonen kennen',
+      'Push/Fold mit kurzem Stack beherrschen',
+      'Calls gegen Pushes: Gap-Konzept und nötige Equity',
+      'ICM-Grundlagen: Chip-EV ist nicht $EV',
+    ],
+  },
+  {
+    id: 7,
+    title: 'Stats, Exploits & Mental Game',
+    subtitle: 'Spielertypen, HUD, Exploits, Bankroll',
+    summary: 'Du erkennst Spielertypen an ihren Stats, passt dich an den Rändern deiner Range an und führst Kopf und Bankroll.',
+    color: 'pink',
+    context: 'cash',
+    sources: ['MIT L1', 'MIT L2', 'MIT L5', 'MIT L8'],
+    goals: [
+      'Spielertypen an ihren Stats erkennen, mit Blick auf die Sample Size',
+      'Gegner-Modell bilden und mit Daten anpassen',
+      'Exploits an den Rändern der Range',
+      'Mental Game und Bankroll-Management',
+    ],
+  },
+]

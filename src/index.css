@@ -1,0 +1,495 @@
+@import 'tailwindcss';
+
+/*
+ * Design-System „Poker Sprint“: hell, warm, editorial.
+ * Flächen, Pastell, Akzente, Schatten und Typografie laut docs/SPEC.md (Teil 1, Abschnitt 5).
+ */
+@theme {
+  --font-sans: 'Inter Tight Variable', 'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Flächen und Text */
+  --color-page: #f6f5f3;
+  --color-card: #fbfaf9;
+  --color-ink: #111111;
+  --color-dark: #272625;
+
+  /* Pastell: Jedes Modul hat eine feste Farbe */
+  --color-lavender: #e2ddfd;
+  --color-pink: #ffd7f0;
+  --color-mint: #b7efb2;
+  --color-yellow: #fff7a8;
+  --color-rose: #ffdede;
+
+  /* Akzente */
+  --color-purple: #b180ff;
+  --color-blue: #328efa;
+  --color-green: #47d096;
+  --color-cyan: #00ced5;
+  --color-orange: #e16540;
+  --color-amber: #fbc768;
+
+  --shadow-std:
+    rgba(17, 17, 17, 0.05) 0 0 1px, rgba(17, 17, 17, 0.04) 1px 1px 1px, rgba(17, 17, 17, 0.03) 2px 3px 2px,
+    rgba(17, 17, 17, 0.01) 4px 4px 2px;
+  --shadow-elevated: rgba(17, 17, 17, 0.12) 0 26px 60px -6px, rgba(17, 17, 17, 0.04) 0 6px 6px -3px;
+}
+
+:root {
+  color-scheme: light;
+  /* Ursprung unten rechts: oben links (Text) bleibt hell. */
+  --gradient-warm: radial-gradient(140% 140% at 100% 100%, #e8400d 0%, #ffeed8 42%, #d0b2ff 100%);
+  --gradient-cool: radial-gradient(140% 140% at 100% 100%, #d0b2ff 0%, #c6ece9 50%, #99fff9 100%);
+  --gradient-table: radial-gradient(90% 120% at 25% 15%, #e2ddfd 0%, #c6ece9 55%, #b7efb2 100%);
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.3;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@layer components {
+  /* ---------- Typografie ---------- */
+  .display {
+    font-size: clamp(34px, 6vw, 48px);
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: -0.058em;
+  }
+  .headline {
+    font-size: clamp(26px, 4.4vw, 32px);
+    line-height: 1.05;
+    font-weight: 400;
+    letter-spacing: -0.045em;
+  }
+  .title {
+    font-size: 24px;
+    line-height: 1.1;
+    font-weight: 400;
+    letter-spacing: -0.032em;
+  }
+  .card-title {
+    font-size: 20px;
+    line-height: 1.1;
+    font-weight: 400;
+    letter-spacing: -0.024em;
+  }
+  .eyebrow {
+    font-size: 14px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+  .eyebrow-sm {
+    font-size: 11px;
+    line-height: 1.2;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .muted {
+    color: rgba(17, 17, 17, 0.6);
+  }
+  /* Lesetext in Lektionen und Feedback */
+  .lead {
+    font-size: 16px;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    height: 36px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 8px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    user-select: none;
+    background: #fff;
+    color: var(--color-ink);
+    box-shadow: var(--shadow-std);
+    transition:
+      background-color 160ms ease-out,
+      color 160ms ease-out,
+      box-shadow 160ms ease-out,
+      transform 160ms ease-out;
+  }
+  .btn:hover {
+    background: #fff;
+    box-shadow: var(--shadow-std), 0 0 0 1px rgba(17, 17, 17, 0.08);
+  }
+  .btn:active {
+    transform: translateY(0.5px);
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+  .btn-primary {
+    background: var(--color-ink);
+    color: #fff;
+    box-shadow: none;
+  }
+  .btn-primary:hover {
+    background: var(--color-dark);
+    box-shadow: none;
+  }
+  .btn-quiet {
+    background: rgba(17, 17, 17, 0.06);
+    box-shadow: none;
+  }
+  .btn-quiet:hover {
+    background: rgba(17, 17, 17, 0.08);
+    box-shadow: none;
+  }
+  .btn-ghost {
+    background: transparent;
+    box-shadow: none;
+  }
+  .btn-ghost:hover {
+    background: rgba(17, 17, 17, 0.04);
+    box-shadow: none;
+  }
+  .btn-lg {
+    height: 44px;
+    padding: 0 20px;
+    font-size: 14px;
+  }
+  .btn-on-dark {
+    background: #fff;
+    color: var(--color-ink);
+    box-shadow: none;
+  }
+
+  .kbd {
+    display: inline-flex;
+    height: 18px;
+    min-width: 18px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    background: rgba(17, 17, 17, 0.06);
+    padding: 0 5px;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    color: rgba(17, 17, 17, 0.6);
+  }
+  .btn-primary .kbd {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+  }
+
+  /* ---------- Flächen ---------- */
+  .card {
+    border-radius: 16px;
+    background: var(--color-card);
+    box-shadow: var(--shadow-std);
+  }
+  .card-white {
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: var(--shadow-std);
+  }
+  .glass {
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.6);
+  }
+  .cta-bar {
+    border-radius: 16px;
+    background: var(--color-dark);
+    color: #fff;
+  }
+
+  /* Tag: weiß, Radius 6, Versalien mit farbigem Rauten-Punkt */
+  .tag {
+    display: inline-flex;
+    height: 22px;
+    align-items: center;
+    gap: 6px;
+    border-radius: 6px;
+    background: #fff;
+    padding: 0 8px;
+    font-size: 10.5px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--color-ink);
+    box-shadow: var(--shadow-std);
+  }
+  .tag > .dot {
+    height: 6px;
+    width: 6px;
+    flex: none;
+    transform: rotate(45deg);
+    border-radius: 1px;
+    background: var(--dot, var(--color-ink));
+  }
+  a.tag {
+    transition: box-shadow 160ms ease-out;
+  }
+  a.tag:hover {
+    box-shadow: var(--shadow-std), 0 0 0 1px rgba(17, 17, 17, 0.12);
+  }
+
+  /* Segmented Control: weiß, aktives Segment schwarz */
+  .segmented {
+    display: inline-flex;
+    max-width: 100%;
+    /* Passt die Auswahl nicht in die Breite, scrollt sie in sich, nie die ganze Seite. */
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 2px;
+    border-radius: 999px;
+    background: #fff;
+    padding: 4px;
+    box-shadow: var(--shadow-std);
+  }
+  .segmented > * {
+    display: inline-flex;
+    flex: none;
+    height: 32px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 999px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    color: rgba(17, 17, 17, 0.6);
+    transition:
+      background-color 180ms ease-out,
+      color 180ms ease-out;
+  }
+  .segmented > *:hover {
+    color: var(--color-ink);
+  }
+  .segmented > [aria-pressed='true'],
+  .segmented > [aria-current='page'] {
+    background: var(--color-ink);
+    color: #fff;
+  }
+
+  /* Chip (Mehrfachauswahl): Pill */
+  .chip {
+    display: inline-flex;
+    height: 32px;
+    cursor: pointer;
+    align-items: center;
+    gap: 6px;
+    border-radius: 999px;
+    background: #fff;
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    box-shadow: var(--shadow-std);
+    transition:
+      background-color 160ms ease-out,
+      color 160ms ease-out;
+  }
+  .chip:hover {
+    box-shadow: var(--shadow-std), 0 0 0 1px rgba(17, 17, 17, 0.1);
+  }
+  .chip[aria-pressed='true'] {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .chip:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+  .chip[aria-pressed='true']:disabled {
+    opacity: 1;
+  }
+
+  /* Listen-Zeile: wird beim Hover zur weißen Karte mit Schatten */
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-radius: 14px;
+    padding: 12px;
+    transition:
+      background-color 180ms ease-out,
+      box-shadow 180ms ease-out;
+  }
+  .row:hover,
+  .row:focus-within {
+    background: #fff;
+    box-shadow: var(--shadow-std);
+  }
+  .icon-tile {
+    display: flex;
+    height: 44px;
+    width: 44px;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+  }
+
+  .input {
+    height: 44px;
+    border-radius: 8px;
+    background: #fff;
+    padding: 0 12px;
+    font-size: 16px;
+    color: var(--color-ink);
+    box-shadow: var(--shadow-std);
+    outline: none;
+    transition: box-shadow 160ms ease-out;
+  }
+  .input:focus {
+    box-shadow: var(--shadow-std), 0 0 0 2px var(--color-ink);
+  }
+
+  /* ---------- Modulkarte mit ausgeschnittenem Reiter ---------- */
+  .module-card {
+    position: relative;
+    display: flex;
+    min-height: 300px;
+    flex-direction: column;
+    border-radius: 16px;
+    padding: 20px;
+    transition:
+      transform 200ms ease-out,
+      box-shadow 200ms ease-out;
+  }
+  .module-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-elevated);
+  }
+  .notch {
+    position: absolute;
+    top: 0;
+    right: 0;
+    border-bottom-left-radius: 16px;
+    background: var(--color-page);
+    padding: 0 0 8px 8px;
+  }
+  .notch::before,
+  .notch::after {
+    content: '';
+    position: absolute;
+    height: 16px;
+    width: 16px;
+    background: radial-gradient(circle at 0 100%, transparent 15.5px, var(--color-page) 16px);
+  }
+  .notch::before {
+    top: 0;
+    left: -16px;
+  }
+  .notch::after {
+    right: 0;
+    bottom: -16px;
+  }
+  .notch > span {
+    display: flex;
+    height: 40px;
+    width: 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: var(--shadow-std);
+    transition: transform 200ms ease-out;
+  }
+  .module-card:hover .notch > span {
+    transform: translate(1px, -1px);
+  }
+}
+
+/* Glossar-Tooltip */
+.term {
+  position: relative;
+  /* Begriffe brechen nicht um, sonst verliert der Tooltip seinen Anker. */
+  white-space: nowrap;
+  cursor: help;
+  text-decoration: underline dotted rgba(17, 17, 17, 0.35);
+  text-underline-offset: 3px;
+}
+.term > .tip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  z-index: 50;
+  /* Unsichtbar nimmt der Tooltip keinen Platz ein, sonst macht er schmale Seiten horizontal scrollbar. */
+  display: none;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 16px));
+  /* --shift hält den Tooltip im Bild (gesetzt in Term). */
+  transform: translateX(calc(-50% + var(--shift, 0px)));
+  border-radius: 8px;
+  background: var(--color-dark);
+  padding: 8px 10px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+  white-space: normal;
+  pointer-events: none;
+  box-shadow: var(--shadow-elevated);
+}
+.term:hover > .tip,
+.term:focus > .tip {
+  display: block;
+  animation: tip-in 150ms ease-out;
+}
+@keyframes tip-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-50% + var(--shift, 0px))) translateY(2px);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 180ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .term > .tip {
+    animation: none;
+  }
+  * {
+    transition-duration: 0ms !important;
+  }
+}
